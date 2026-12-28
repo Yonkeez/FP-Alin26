@@ -74,13 +74,35 @@ Jumlah baris unik   : 625,167
 `def laporan_missing(data):`
 
 ```text
+                 jumlah_missing
+Event                         0
+White                         0
+Black                         0
+Result                        0
+ECO                           0
+Opening                       0
+TimeControl                   0
+Termination                   0
+AN                            0
+UTCTime                       0
+UTCDate                       0
+WhiteElo                      0
+BlackElo                      0
+WhiteRatingDiff             463
+BlackRatingDiff             463
+```
+
+## Sel 15
+`# Cek Termination pada baris yang RatingDiff-nya kosong sebelum dropna()`
+
+```text
     Termination  count
 0  Time forfeit    113
 1     Abandoned    132
 2        Normal    218
 ```
 
-## Sel 15
+## Sel 16
 `df_bersih = df.dropna().cache()    # buang baris yang punya sel kosong di kolom mana pun`
 
 ```text
@@ -89,7 +111,7 @@ Baris tersisa               : 624,704
 Total missing sekarang      : 0
 ```
 
-## Sel 17
+## Sel 18
 `token_langkah = F.filter(`
 
 ```text
@@ -101,7 +123,7 @@ Total missing sekarang      : 0
 4     max               1180
 ```
 
-## Sel 19
+## Sel 20
 `df = (df.filter(F.col("Result").isin("1-0", "0-1", "1/2-1/2"))    # buang game belum selesai ("*")`
 
 ```text
@@ -111,7 +133,7 @@ Total missing sekarang      : 0
 2       1  310670
 ```
 
-## Sel 21
+## Sel 22
 `df.groupBy("Event").count().orderBy(F.desc("count")).limit(10).toPandas()`
 
 ```text
@@ -126,7 +148,7 @@ Total missing sekarang      : 0
 7              Classical        1
 ```
 
-## Sel 22
+## Sel 23
 `event = F.lower(F.trim(F.col("Event")))`
 
 ```text
@@ -137,7 +159,7 @@ Total missing sekarang      : 0
 3   Correspondence    2244
 ```
 
-## Sel 24
+## Sel 25
 `df = df.withColumn("EloDiff", F.col("WhiteElo") - F.col("BlackElo")).cache()`
 
 ```text
@@ -174,7 +196,7 @@ Jumlah game siap analisis: 624,704
 4            -16.0       89         1  Rapid/Classical      -48
 ```
 
-## Sel 26
+## Sel 27
 `tgl = df.agg(F.min("UTCDate").alias("awal"), F.max("UTCDate").alias("akhir")).first()`
 
 ```text
@@ -191,29 +213,29 @@ BlackRatingDiff  624704.0    -0.36   21.57  -593.0   661.0
 n_moves          624704.0    99.17   96.34     1.0  1180.0
 ```
 
-## Sel 28
+## Sel 29
 `pecahan = min(1.0, PLOT_SAMPLE / n_final)`
 
 ```text
 Sampel untuk plot: 100,451 baris
 ```
 
-## Sel 29
+## Sel 30
 `n_kolom = 3`
 
 ![01_distribusi_fitur_numerik.png](./01_distribusi_fitur_numerik.png)
 
-## Sel 31
+## Sel 32
 `def hitung(kolom, top=None):`
 
 ![02_distribusi_fitur_kategorikal.png](./02_distribusi_fitur_kategorikal.png)
 
-## Sel 33
+## Sel 34
 `per_hari = df.groupBy("UTCDate").count().orderBy("UTCDate").toPandas()`
 
 ![03_pola_waktu_harian_dan_jam.png](./03_pola_waktu_harian_dan_jam.png)
 
-## Sel 36
+## Sel 37
 `label_kelas = {1: "White menang", 0: "Tidak menang (seri / Black menang)"}`
 
 ```text
@@ -222,12 +244,12 @@ Putih menang: 49.7%  |  Tidak menang: 50.3%
 
 ![04_komposisi_target_whitewin.png](./04_komposisi_target_whitewin.png)
 
-## Sel 38
+## Sel 39
 `kolom_korelasi = fitur_numerik + ["WhiteWin"]`
 
 ![05_matriks_korelasi.png](./05_matriks_korelasi.png)
 
-## Sel 41
+## Sel 42
 `korelasi_target = korelasi["WhiteWin"].drop("WhiteWin").sort_values()      # korelasi tiap fitur den`
 
 ```text
@@ -242,19 +264,19 @@ Name: WhiteWin, dtype: float64
 
 ![06_peringkat_korelasi_whitewin.png](./06_peringkat_korelasi_whitewin.png)
 
-## Sel 43
+## Sel 44
 `data_num = sampel[kolom_korelasi]`
 
 ```text
 Sama dengan .corr()? True
 ```
 
-## Sel 45
+## Sel 46
 `sampel["Kelas"] = sampel["WhiteWin"].map(label_kelas)         # beri nama kelas agar legenda mudah d`
 
 ![07_kde_fitur_per_kelas.png](./07_kde_fitur_per_kelas.png)
 
-## Sel 47
+## Sel 48
 `rata_kelas = sampel.groupby("Kelas")[fitur_numerik].mean().T       # baris = fitur, kolom = kelas`
 
 ```text
@@ -267,12 +289,12 @@ BlackRatingDiff                               11.19        -12.18   -23.37
 n_moves                                      102.71         95.87    -6.84
 ```
 
-## Sel 49
+## Sel 50
 `def persen_putih_menang(kolom, top=None):`
 
 ![08_persentase_putih_menang_per_kategori.png](./08_persentase_putih_menang_per_kategori.png)
 
-## Sel 51
+## Sel 52
 `selisih = (df.withColumn("kelompok",`
 
 ```text
