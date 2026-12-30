@@ -1,4 +1,4 @@
-# ♟️ Analisis Eksplorasi Data (EDA) Game Catur LiChess
+# ♟️ Analisis Eksplorasi Data dan Korelasi Antar Class pada Game Catur LiChess
 
 ![Python](https://img.shields.io/badge/Python-3.x-3776AB?logo=python&logoColor=white)
 ![PySpark](https://img.shields.io/badge/PySpark-Distributed-E25A1C?logo=apachespark&logoColor=white)
